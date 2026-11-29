@@ -45,7 +45,7 @@ export interface DocumentViewerItem {
 export const PORTFOLIO_IMAGES = {
   portrait: '/assets/aistudio/My_Profile_e41c89a3.png',
   researchPaperPdf: '/assets/aistudio/Research_Paper_a978f2d7.pdf',
-  resumePdf: '/assets/aistudio/Zaw_Moe_Hein_Resume_2_c1e5da9d.pdf',
+  resumePdf: '/assets/aistudio/Zaw_Moe_Hein_Resume_2_c1e5da9d_v2.pdf',
 };
 
 export const NAV_LINKS: NavLinkItem[] = [
