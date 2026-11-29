@@ -45,6 +45,7 @@ export interface DocumentViewerItem {
 export const PORTFOLIO_IMAGES = {
   portrait: '/assets/aistudio/My_Profile_e41c89a3.png',
   researchPaperPdf: '/assets/aistudio/Research_Paper_a978f2d7.pdf',
+  resumePdf: '/assets/aistudio/Zaw_Moe_Hein_Resume_2_c1e5da9d.pdf',
 };
 
 export const NAV_LINKS: NavLinkItem[] = [
@@ -62,9 +63,9 @@ export const JOURNEY_MILESTONES: JourneyMilestone[] = [
     year: '2023',
     markerStyle: 'accent',
     meta: '2023 — MAY 2027 // PARUL UNIVERSITY',
-    title: 'B.Tech Computer Science & Engineering',
+    title: 'B.Tech in Computer Science',
     description:
-      'Started B.Tech CSE at Parul University, Vadodara, Gujarat. Expected graduation: May 2027.',
+      'Started my undergraduate degree in Computer Science & Engineering at Parul University, Vadodara.',
   },
   {
     year: '2025',
@@ -72,7 +73,7 @@ export const JOURNEY_MILESTONES: JourneyMilestone[] = [
     meta: 'JAN — APR 2025 // NPTEL',
     title: 'Computer Networks & Internet Protocol',
     description:
-      'Completed 12-week NPTEL coursework with a verified score of 61%, strengthening core networking and protocol foundations.',
+      'Completed the 12-week NPTEL course with a 61% score, covering TCP/IP, routing, and network layers.',
   },
   {
     year: '2026',
@@ -80,48 +81,48 @@ export const JOURNEY_MILESTONES: JourneyMilestone[] = [
     meta: 'SEP 2026 // IJRTI PUBLICATION',
     title: 'IDM-VTON MERN Research',
     description:
-      'Co-authored and published in IJRTI Vol. 11, Issue 9 under Prof. Ankita Verma at Parul Institute of Engineering & Technology.',
+      'Co-authored a paper in IJRTI Vol. 11, Issue 9 under Prof. Ankita Verma at Parul Institute of Engineering & Technology.',
   },
   {
     year: '2026',
     markerStyle: 'primary',
-    meta: 'OCT — NOV 2026 // SYSTEMS & WEB3',
-    title: 'IoT (84%) & Web3 Track',
+    meta: 'JUL — OCT 2026 // IOT & BLOCKCHAIN',
+    title: 'IoT (84%) & Blockchain Courses',
     description:
-      'Completed NPTEL Introduction to IoT (84%), Tutedude Blockchain, and Binance Academy tracks on On-Chain Analysis and TEE Coprocessors.',
+      'Completed NPTEL Introduction to IoT (Jul–Oct 2026, 84%) along with blockchain courses from Tutedude and Binance Academy.',
   },
 ];
 
 export const SKILL_GROUPS: SkillGroup[] = [
   {
     index: '01 / FRONTEND',
-    title: 'Interface & Client',
-    items: 'HTML / CSS / JavaScript / React',
+    title: 'Frontend',
+    items: 'React.js / JavaScript / HTML5 / CSS3 / Tailwind CSS',
   },
   {
-    index: '02 / BACKEND',
-    title: 'Server & APIs',
-    items: 'Node.js / Express.js',
+    index: '02 / BACKEND & DB',
+    title: 'Backend & Database',
+    items: 'Node.js / Express.js / REST APIs / MongoDB',
   },
   {
-    index: '03 / DATABASE',
-    title: 'Data Persistence',
-    items: 'MongoDB',
+    index: '03 / PROGRAMMING',
+    title: 'Languages & Core',
+    items: 'Python / JavaScript / C++ / C / DSA / OOP /DBMS',
   },
   {
-    index: '04 / FOUNDATIONS',
-    title: 'Systems & Protocols',
-    items: 'Computer Networks / Internet Protocol / IoT',
+    index: '04 / AI & AUTOMATION',
+    title: 'AI & Automation',
+    items: 'Prompt Engineering / AI Workflows / IDM-VTON API / Diffusion Models',
   },
   {
-    index: '05 / BLOCKCHAIN',
-    title: 'Decentralized Compute',
-    items: 'Blockchain Fundamentals / On-chain Analysis / TEE Coprocessors',
+    index: '05 / DEV TOOLS',
+    title: 'Tools & Workflow',
+    items: 'Git / GitHub / VS Code / Team Collaboration',
   },
   {
-    index: '06 / EMERGING TECHNOLOGY',
-    title: 'Applied Intelligence',
-    items: 'Diffusion Models / IDM-VTON / AI Integration',
+    index: '06 / COURSEWORK',
+    title: 'Blockchain & Systems',
+    items: 'Blockchain Basics / On-chain Analysis / Computer Networks / Cybersecurity / IoT',
   },
 ];
 

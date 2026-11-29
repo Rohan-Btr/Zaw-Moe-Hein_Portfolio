@@ -61,61 +61,30 @@ export interface ProjectItem {
 
 export const PROJECTS: ProjectItem[] = [
   {
-    id: 'prj-idm-vton',
-    tag: 'PROPOSED ARCHITECTURE',
-    title: 'IDM-VTON E-Commerce Virtual Try-On Architecture',
+    id: 'prj-fitsy',
+    tag: 'TEAM PROJECT',
+    title: 'Fitsy — AI-Powered E-Commerce Platform',
     description:
-      'A MERN-stack e-commerce system architecture designed to integrate a pretrained IDM-VTON diffusion model via a decoupled Python/PyTorch inference queue—bridging storefront requests, garment preprocessing, and virtual try-on generation.',
+      'Team e-commerce project exploring a MERN-stack virtual try-on workflow—connecting product browsing, photo upload, and garment preview generation using a pretrained IDM-VTON model. Architecture proposed in our IJRTI paper; prototype in progress.',
     stack: [
-      'React',
+      'React.js',
       'Node.js',
-      'Express',
+      'Express.js',
       'MongoDB',
-      'Redis / BullMQ',
-      'PyTorch',
-      'IDM-VTON',
+      'Python',
+      'IDM-VTON API',
     ],
-    status: 'STATUS: PROPOSED SYSTEM ARCHITECTURE',
-    pipeline: {
-      title: 'SYSTEM PIPELINE',
-      badge: 'ASYNC QUEUE',
-      nodes: [
-        {
-          step: '01',
-          layer: 'CLIENT TIER',
-          name: 'React Storefront',
-          detail: 'Garment & person photo intake, status polling',
-        },
-        {
-          step: '02',
-          layer: 'ORCHESTRATION',
-          name: 'Node.js + BullMQ',
-          detail: 'REST validation, async job queue & rate limits',
-        },
-        {
-          step: '03',
-          layer: 'GPU INFERENCE',
-          name: 'Python / IDM-VTON',
-          detail: 'Decoupled diffusion try-on worker pool',
-        },
-        {
-          step: '04',
-          layer: 'PERSISTENCE',
-          name: 'MongoDB',
-          detail: 'Accounts, catalog metadata & job state tracking',
-        },
-      ],
-    },
+    status: 'PROPOSED ARCHITECTURE // PROTOTYPE IN PROGRESS',
     actions: [
       {
-        label: 'Read Spec',
+        label: 'Research Paper',
         href: '#research',
         variant: 'secondary',
         external: false,
       },
       {
-        label: 'Original PDF',
-        href: '/assets/aistudio/Research_Paper_a978f2d7.pdf',
+        label: 'GitHub Profile',
+        href: 'https://github.com/Rohan-Btr',
         variant: 'accent',
         external: true,
       },

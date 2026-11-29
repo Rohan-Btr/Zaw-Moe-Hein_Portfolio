@@ -80,7 +80,7 @@ export const CERTIFICATES: CertificateItem[] = [
     issuer: 'BINANCE × MARLIN',
     date: 'NOV 2026',
     title: 'Offchain Computing Using TEE Coprocessors',
-    credentialId: 'BINANCE ACADEMY × MARLIN (QR VERIFIED)',
+    credentialId: 'BINANCE ACADEMY × MARLIN',
     file: '/assets/aistudio/Off_chain_Blockchain_certificate_fdf70474.pdf',
     verifyUrl:
       'https://www.binance.com/en/academy/courses/certificate/a14c5a60c695ba34ea3c027887a9a6e59f9ba8d531cb6962c44197bda089431c',
@@ -92,7 +92,7 @@ export const CERTIFICATES: CertificateItem[] = [
     issuer: 'BINANCE ACADEMY',
     date: 'NOV 2026',
     title: 'On-Chain Analysis for Beginners',
-    credentialId: 'BINANCE ACADEMY (QR VERIFIED)',
+    credentialId: 'BINANCE ACADEMY',
     file: '/assets/aistudio/On_chain_analysis_beginner_28ba743e.pdf',
     verifyUrl:
       'https://www.binance.com/en/academy/courses/certificate/87916025f3c4e9ded92f9eb616270809474812e0b6327d3b3a826f798fd6de37',

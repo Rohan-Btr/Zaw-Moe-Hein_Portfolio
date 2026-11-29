@@ -137,8 +137,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 64px;
-  --scroll-progress: 0;
+  scroll-padding-top: 65px;
 }
 
 :focus-visible {

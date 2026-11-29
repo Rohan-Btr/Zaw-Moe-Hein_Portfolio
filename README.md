@@ -1,4 +1,4 @@
-# Rohan Bhattrai (Rohan Btr) — Personal Portfolio
+# Zaw Moe Hein (Rohan Btr) — Personal Portfolio
 
 A Digital Brutalism portfolio built with React, TypeScript, Tailwind CSS v4, and `pdfjs-dist` so certificates and research papers stored as local PDFs or images render crisp previews directly in the browser with zero external image dependencies.
 

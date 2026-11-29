@@ -157,11 +157,6 @@ export function DocumentViewerModal({
                   );
                 })}
               </div>
-              {documentItem.summary && (
-                <span className="font-label text-label-sm text-light-secondary dark:text-dark-secondary uppercase hidden sm:inline">
-                  MULTI-PAGE ARCHIVE VIEW
-                </span>
-              )}
             </div>
           )}
 
@@ -234,7 +229,7 @@ export function DocumentViewerModal({
                 <span className="material-symbols-outlined text-body-md" aria-hidden="true">
                   {isPdf ? 'picture_as_pdf' : 'open_in_new'}
                 </span>
-                <span>{isPdf ? 'Open Original PDF' : 'Open Image'}</span>
+                <span>{isPdf ? 'Open PDF' : 'Open Image'}</span>
               </a>
               {documentItem.verifyUrl && (
                 <a
@@ -243,7 +238,7 @@ export function DocumentViewerModal({
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-gutter-xs flex-1 sm:flex-initial min-h-11 px-gutter-lg py-gutter-sm border border-light-accent dark:border-dark-accent bg-light-accent dark:bg-dark-accent text-light-on-accent dark:text-dark-on-accent font-label text-label-lg uppercase rounded-none hover:opacity-90 transition-opacity duration-state-change"
                 >
-                  <span>Verify Source</span>
+                  <span>Verify</span>
                   <span className="material-symbols-outlined text-body-md" aria-hidden="true">
                     arrow_outward
                   </span>

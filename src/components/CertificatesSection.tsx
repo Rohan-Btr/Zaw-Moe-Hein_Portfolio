@@ -49,15 +49,9 @@ export function CertificatesSection({ onOpenCertificate }: CertificatesSectionPr
               06
             </span>
             <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg uppercase">
-              DIGITAL CREDENTIAL ARCHIVE.
+              CERTIFICATES.
             </h2>
           </div>
-          <span
-            id="cert-count-label"
-            className="font-label text-label-sm text-light-secondary dark:text-dark-secondary uppercase tabular-nums"
-          >
-            {pad2(CERTIFICATES.length)} VERIFIED ORIGINAL DOCUMENTS // ZAW MOE HEIN
-          </span>
         </div>
 
         {/* Category Filter Tabs */}
@@ -66,7 +60,7 @@ export function CertificatesSection({ onOpenCertificate }: CertificatesSectionPr
             id="cert-tablist"
             role="tablist"
             aria-label="Certificate archive categories"
-            className="flex flex-wrap gap-gutter-xs"
+            className="grid grid-cols-2 sm:flex sm:flex-wrap gap-gutter-xs"
           >
             {tabs.map((tab) => {
               const isActive = tab.key === activeFilter;
@@ -77,7 +71,7 @@ export function CertificatesSection({ onOpenCertificate }: CertificatesSectionPr
                   type="button"
                   aria-selected={isActive}
                   onClick={() => setActiveFilter(tab.key)}
-                  className={`min-h-11 px-gutter-md py-gutter-sm border rounded-none font-label text-label-lg uppercase whitespace-nowrap shrink-0 cursor-pointer transition-colors duration-state-change ${
+                  className={`min-h-11 px-gutter-sm sm:px-gutter-md py-gutter-sm border rounded-none font-label text-label-sm sm:text-label-lg uppercase whitespace-nowrap shrink-0 cursor-pointer transition-colors duration-state-change ${
                     isActive
                       ? 'bg-light-accent dark:bg-dark-accent text-light-on-accent dark:text-dark-on-accent border-light-accent dark:border-dark-accent'
                       : 'bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background border-light-border dark:border-dark-border hover:bg-light-primary dark:hover:bg-dark-primary hover:text-light-on-primary dark:hover:text-dark-on-primary'
@@ -94,7 +88,7 @@ export function CertificatesSection({ onOpenCertificate }: CertificatesSectionPr
       {/* Certificate Cards Grid (neutral canvas prevents dark void on filtered subsets) */}
       <div
         id="cert-grid"
-        className="p-gutter-md md:p-gutter-xl bg-light-surface-alt dark:bg-dark-surface-alt grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg"
+        className="p-gutter-md lg:p-gutter-xl bg-light-surface-alt dark:bg-dark-surface-alt grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md lg:gap-gutter-lg"
       >
         {filteredCertificates.map((cert) => {
           const arcIndex = CERTIFICATES.indexOf(cert) + 1;
@@ -104,12 +98,12 @@ export function CertificatesSection({ onOpenCertificate }: CertificatesSectionPr
               data-category={cert.category}
               className="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-none flex flex-col justify-between"
             >
-              <header className="p-gutter-md border-b border-light-border dark:border-dark-border flex items-baseline justify-between gap-gutter-sm">
+              <header className="p-gutter-sm sm:p-gutter-md border-b border-light-border dark:border-dark-border flex items-baseline justify-between gap-gutter-sm">
                 <span className="font-label text-label-lg text-light-accent dark:text-dark-accent uppercase tabular-nums">
-                  ARC.{pad2(arcIndex)}
+                  #{pad2(arcIndex)}
                 </span>
-                <span className="font-label text-label-sm text-light-secondary dark:text-dark-secondary uppercase tabular-nums text-right">
-                  {cert.issuer} // {cert.date}
+                <span className="font-label text-label-sm text-light-secondary dark:text-dark-secondary uppercase text-right">
+                  {cert.issuer}
                 </span>
               </header>
 
@@ -117,15 +111,15 @@ export function CertificatesSection({ onOpenCertificate }: CertificatesSectionPr
                 type="button"
                 onClick={() => onOpenCertificate(cert, filteredCertificates)}
                 aria-label={`Preview ${cert.title}`}
-                className="p-gutter-md bg-light-surface-alt dark:bg-dark-surface-alt border-b border-light-border dark:border-dark-border rounded-none cursor-pointer block w-full text-left group"
+                className="p-gutter-sm sm:p-gutter-md bg-light-surface-alt dark:bg-dark-surface-alt border-b border-light-border dark:border-dark-border rounded-none cursor-pointer block w-full text-left group"
               >
                 <ResilientImage
                   src={cert.file}
                   rotation={cert.rotation}
                   alt={cert.title}
                   fallbackTitle={cert.title}
-                  fallbackMeta={`${cert.issuer} // ${cert.date}`}
-                  className="w-full h-56 object-contain bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-none transition-transform duration-state-change group-hover:scale-101"
+                  fallbackMeta={cert.issuer}
+                  className="w-full h-44 sm:h-52 object-contain bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-none transition-transform duration-state-change group-hover:scale-101"
                 />
               </button>
 
@@ -144,7 +138,7 @@ export function CertificatesSection({ onOpenCertificate }: CertificatesSectionPr
                   onClick={() => onOpenCertificate(cert, filteredCertificates)}
                   className="min-h-11 inline-flex items-center rounded-none font-label text-label-sm uppercase text-light-accent dark:text-dark-accent hover:underline cursor-pointer transition-colors duration-state-change"
                 >
-                  Full-Screen Viewer
+                  Preview
                 </button>
                 <div className="flex items-center gap-gutter-md">
                   {cert.verifyUrl && (

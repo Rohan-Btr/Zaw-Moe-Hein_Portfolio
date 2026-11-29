@@ -20,7 +20,12 @@ export function Header({
           href="#top"
           className="inline-flex items-center whitespace-nowrap shrink-0 hover:text-light-accent dark:hover:text-dark-accent transition-colors duration-state-change focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-accent dark:focus-visible:outline-dark-accent"
         >
-          <span className="font-title text-title-md uppercase tracking-tight">ROHAN BHATTRAI</span>
+          <span className="font-title text-title-md uppercase tracking-tight">
+            ZAW MOE HEIN{' '}
+            <span className="hidden sm:inline text-light-secondary dark:text-dark-secondary">
+              (ROHAN BTR)
+            </span>
+          </span>
         </a>
 
         <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-gutter-md xl:gap-gutter-lg">

@@ -18,11 +18,11 @@ export function SkillsSection() {
             03
           </span>
           <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg uppercase">
-            TOOLS. TECHNOLOGIES. THINKING.
+            SKILLS &amp; TOOLS.
           </h2>
         </div>
         <span className="font-label text-label-sm text-light-secondary dark:text-dark-secondary uppercase">
-          TECHNICAL MATRIX
+          
         </span>
       </div>
 
@@ -30,13 +30,8 @@ export function SkillsSection() {
         {SKILL_GROUPS.map((group, idx) => {
           const items = group.items.split('/').map((s) => s.trim()).filter(Boolean);
           return (
-            <div key={group.index} className={`p-gutter-lg ${cellBorders[idx] || ''} flex flex-col justify-between gap-gutter-md`}>
-              <div>
-                <span className="font-label text-label-sm text-light-accent dark:text-dark-accent uppercase block mb-gutter-sm">
-                  {group.index}
-                </span>
-                <h3 className="font-title text-title-md uppercase">{group.title}</h3>
-              </div>
+            <div key={group.index} className={`p-gutter-md md:p-gutter-lg ${cellBorders[idx] || ''} flex flex-col justify-between gap-gutter-sm md:gap-gutter-md`}>
+              <h3 className="font-title text-title-md uppercase">{group.title}</h3>
               <div className="flex flex-wrap gap-gutter-xs">
                 {items.map((item) => (
                   <span

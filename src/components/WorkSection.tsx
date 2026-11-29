@@ -65,7 +65,7 @@ function ProjectCard({
                 {project.pipeline.badge}
               </span>
             </div>
-            <div className="flex flex-col gap-gutter-xs">
+            <div className="grid grid-cols-2 md:grid-cols-1 gap-gutter-xs">
               {project.pipeline.nodes.map((node) => (
                 <div
                   key={node.step}
@@ -107,10 +107,16 @@ function ProjectCard({
         )}
       </div>
 
-      <footer className="border-t border-light-border dark:border-dark-border pt-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
-        <span className="font-label text-label-sm text-light-secondary dark:text-dark-secondary uppercase">
-          {project.status}
-        </span>
+      <footer
+        className={`border-t border-light-border dark:border-dark-border pt-gutter-md flex flex-wrap items-center gap-gutter-md ${
+          project.status ? 'justify-between' : 'justify-end'
+        }`}
+      >
+        {project.status && (
+          <span className="font-label text-label-sm text-light-secondary dark:text-dark-secondary uppercase">
+            {project.status}
+          </span>
+        )}
         <div className="flex flex-wrap w-full sm:w-auto gap-gutter-sm">
           {project.actions.map((action) => {
             const variantClasses =
@@ -150,11 +156,11 @@ export function WorkSection() {
             04
           </span>
           <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg uppercase">
-            VERIFIED WORK &amp; SYSTEMS.
+            PROJECTS.
           </h2>
         </div>
         <span className="font-label text-label-sm text-light-secondary dark:text-dark-secondary uppercase">
-          AUTHENTIC ENGINEERING ARCHIVE
+          
         </span>
       </div>
 
@@ -175,11 +181,11 @@ export function WorkSection() {
         >
           <div className="flex flex-col gap-gutter-md">
             <span className="font-label text-label-sm text-light-primary dark:text-dark-accent uppercase">
-              SOURCE CODE // GITHUB
+              SOURCE CODE
             </span>
-            <h3 className="font-headline text-headline-md uppercase">ROHAN-BTR REPOSITORIES</h3>
+            <h3 className="font-headline text-headline-md uppercase">GITHUB REPOSITORIES</h3>
             <p className="font-body text-body-md text-light-secondary dark:text-dark-secondary text-pretty">
-              All active codebases, coursework implementations, and full-stack experiments are maintained directly on GitHub—no fabricated demos or synthetic screenshots.
+              My coursework implementations, full-stack experiments, and ongoing codebases are hosted on GitHub under @Rohan-Btr.
             </p>
           </div>
           <a
@@ -188,7 +194,7 @@ export function WorkSection() {
             rel="noopener noreferrer"
             className="inline-flex items-center justify-between gap-gutter-sm min-h-11 px-gutter-lg py-gutter-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary border border-light-border dark:border-dark-border rounded-none font-label text-label-lg uppercase hover:bg-light-accent dark:hover:bg-dark-accent hover:text-light-on-accent dark:hover:text-dark-on-accent hover:border-light-accent dark:hover:border-dark-accent transition-colors duration-state-change"
           >
-            <span className="truncate">Visit GitHub.com/Rohan-Btr</span>
+            <span className="truncate">github.com/Rohan-Btr</span>
             <span className="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">
               arrow_outward
             </span>

@@ -28,17 +28,14 @@ export function ResearchSection({ onOpenDocument }: ResearchSectionProps) {
             05
           </span>
           <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg uppercase">
-            TECHNICAL RESEARCH PUBLICATION.
+            RESEARCH PAPER.
           </h2>
         </div>
-        <span className="font-label text-label-sm uppercase border border-light-border dark:border-dark-border rounded-none px-gutter-sm py-gutter-xs whitespace-nowrap shrink-0">
-          IJRTI // VOL. 11, ISSUE 9 // SEP 2026
-        </span>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12">
+      <div className="grid grid-cols-1 md:grid-cols-12">
         {/* Left Spec & Methodology */}
-        <div className="lg:col-span-7 p-gutter-md md:p-gutter-xl border-b lg:border-b-0 lg:border-r border-light-border dark:border-dark-border flex flex-col gap-gutter-lg">
+        <div className="md:col-span-7 p-gutter-md lg:p-gutter-xl border-b md:border-b-0 md:border-r border-light-border dark:border-dark-border flex flex-col gap-gutter-md lg:gap-gutter-lg">
           <div>
             <span className="font-label text-label-sm text-light-accent dark:text-dark-accent uppercase block mb-gutter-xs">
               PAPER ID: IJRTI2609363 // ISSN: 2456-3315
@@ -66,23 +63,23 @@ export function ResearchSection({ onOpenDocument }: ResearchSectionProps) {
           <div className="flex flex-col gap-gutter-md">
             <div>
               <h4 className="font-label text-label-lg uppercase text-light-accent dark:text-dark-accent mb-gutter-xs">
-                01 // Overview &amp; Proposed Architecture
+                01 // What It Covers
               </h4>
               <p className="font-body text-body-md text-light-secondary dark:text-dark-secondary text-pretty">
-                Addresses apparel e-commerce return rates caused by fit and appearance uncertainty. The paper traces the shift from GAN-based warping networks (VITON) to diffusion-based approaches and presents a{' '}
+                Online apparel stores deal with high return rates because shoppers cannot tell how a garment will fit. This paper reviews the shift from GAN-based try-on networks (VITON) to diffusion models and presents a{' '}
                 <strong className="text-light-on-background dark:text-dark-on-background font-semibold">
-                  proposed MERN-stack system architecture
+                  MERN-stack system design
                 </strong>{' '}
-                (not a fully validated production deployment) integrating a pretrained IDM-VTON model.
+                built around a pretrained IDM-VTON model.
               </p>
             </div>
 
             <div>
               <h4 className="font-label text-label-lg uppercase text-light-accent dark:text-dark-accent mb-gutter-xs">
-                02 // Methodology &amp; Stack
+                02 // How It Works
               </h4>
               <p className="font-body text-body-md text-light-secondary dark:text-dark-secondary text-pretty">
-                React storefront handles customer and garment image selection; Node.js and Express.js manage API orchestration and MongoDB persistence; Python and PyTorch execute IDM-VTON diffusion inference to synthesize garment-on-person previews.
+                Users pick a garment and upload a photo in React. Node.js and Express validate requests, store job records in MongoDB, and queue generation tasks via Redis/BullMQ for a separate Python/PyTorch worker running IDM-VTON. This paper presents a proposed system architecture rather than a fully validated production deployment.
               </p>
             </div>
           </div>
@@ -96,7 +93,7 @@ export function ResearchSection({ onOpenDocument }: ResearchSectionProps) {
               <span className="material-symbols-outlined text-title-md" aria-hidden="true">
                 fullscreen
               </span>
-              <span>Inspect Paper Preview</span>
+              <span>Preview Pages</span>
             </button>
 
             <a
@@ -105,7 +102,7 @@ export function ResearchSection({ onOpenDocument }: ResearchSectionProps) {
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-gutter-sm w-full sm:w-auto min-h-11 px-gutter-lg py-gutter-md bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-light-border dark:border-dark-border rounded-none font-label text-label-lg uppercase whitespace-nowrap shrink-0 hover:border-light-accent dark:hover:border-dark-accent transition-colors duration-state-change"
             >
-              <span>Open Original PDF</span>
+              <span>Open PDF</span>
               <span className="material-symbols-outlined text-title-md" aria-hidden="true">
                 arrow_outward
               </span>
@@ -113,10 +110,10 @@ export function ResearchSection({ onOpenDocument }: ResearchSectionProps) {
           </div>
         </div>
 
-        {/* Right Original Document Previews */}
-        <div className="lg:col-span-5 p-gutter-md md:p-gutter-xl bg-light-surface-alt dark:bg-dark-surface-alt flex flex-col gap-gutter-md">
-          <span className="font-label text-label-sm uppercase">ORIGINAL DOCUMENT PREVIEWS (PAGES 01–02)</span>
-          <div className="grid grid-cols-2 gap-gutter-md">
+        {/* Right Document Previews */}
+        <div className="md:col-span-5 p-gutter-md lg:p-gutter-xl bg-light-surface-alt dark:bg-dark-surface-alt flex flex-col gap-gutter-md">
+          <span className="font-label text-label-sm uppercase">PAPER PREVIEW (PAGES 01–02)</span>
+          <div className="grid grid-cols-2 md:grid-cols-1 lg:grid-cols-2 gap-gutter-sm lg:gap-gutter-md">
             <button
               type="button"
               onClick={() => openPage(0)}

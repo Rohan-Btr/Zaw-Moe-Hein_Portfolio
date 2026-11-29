@@ -8,7 +8,7 @@ import { HeroSection } from './components/HeroSection';
 import { JourneySection } from './components/JourneySection';
 import { MobileNavDrawer } from './components/MobileNavDrawer';
 import { ResearchSection } from './components/ResearchSection';
-import { ScrollProgressBar } from './components/ScrollProgressBar';
+import { RevealSection } from './components/RevealSection';
 import { SkillsSection } from './components/SkillsSection';
 import { WorkSection } from './components/WorkSection';
 import { CertificateItem, DocumentViewerItem, NAV_LINKS } from './data/portfolioData';
@@ -16,7 +16,7 @@ import { CertificateItem, DocumentViewerItem, NAV_LINKS } from './data/portfolio
 function certificateToViewerItem(cert: CertificateItem): DocumentViewerItem {
   return {
     title: cert.title,
-    meta: `${cert.issuer} // ${cert.date} // ${cert.credentialId}`,
+    meta: `${cert.issuer} // ${cert.credentialId}`,
     file: cert.file,
     rotation: cert.rotation,
     verifyUrl: cert.verifyUrl,
@@ -62,23 +62,49 @@ export default function App() {
 
     if (elements.length === 0) return;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible.length > 0) {
-          setActiveSection(visible[0].target.id);
-        }
-      },
-      {
-        rootMargin: '-20% 0px -55% 0px',
-        threshold: [0.1, 0.35, 0.6],
-      }
-    );
+    let rafId = 0;
 
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    const updateActiveSection = () => {
+      rafId = 0;
+      const headerHeight = 65;
+      const triggerOffset = headerHeight + 48;
+
+      const atBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      if (atBottom) {
+        setActiveSection(elements[elements.length - 1].id);
+        return;
+      }
+
+      let current = '';
+      for (const el of elements) {
+        if (el.getBoundingClientRect().top <= triggerOffset) {
+          current = el.id;
+        } else {
+          break;
+        }
+      }
+
+      setActiveSection(current);
+    };
+
+    const onScrollOrResize = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(updateActiveSection);
+      }
+    };
+
+    updateActiveSection();
+    window.addEventListener('scroll', onScrollOrResize, { passive: true });
+    window.addEventListener('resize', onScrollOrResize, { passive: true });
+    window.addEventListener('hashchange', onScrollOrResize);
+
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', onScrollOrResize);
+      window.removeEventListener('resize', onScrollOrResize);
+      window.removeEventListener('hashchange', onScrollOrResize);
+    };
   }, []);
 
   const handleOpenDocument = useCallback((doc: DocumentViewerItem) => {
@@ -126,7 +152,6 @@ export default function App() {
       >
         Skip to content
       </a>
-      <ScrollProgressBar />
       <div className="min-h-screen w-full max-w-[1440px] mx-auto border-x border-light-border dark:border-dark-border flex flex-col">
         <Header
           isDark={isDark}
@@ -137,21 +162,35 @@ export default function App() {
 
         <main id="top" className="flex-1">
           <HeroSection />
-          <AboutSection />
-          <JourneySection />
-          <SkillsSection />
-          <WorkSection />
-          <ResearchSection onOpenDocument={handleOpenDocument} />
-          <CertificatesSection onOpenCertificate={handleOpenCertificate} />
-          <ContactSection />
+          <RevealSection>
+            <AboutSection />
+          </RevealSection>
+          <RevealSection>
+            <JourneySection />
+          </RevealSection>
+          <RevealSection>
+            <SkillsSection />
+          </RevealSection>
+          <RevealSection>
+            <WorkSection />
+          </RevealSection>
+          <RevealSection>
+            <ResearchSection onOpenDocument={handleOpenDocument} />
+          </RevealSection>
+          <RevealSection>
+            <CertificatesSection onOpenCertificate={handleOpenCertificate} />
+          </RevealSection>
+          <RevealSection>
+            <ContactSection />
+          </RevealSection>
         </main>
 
         <footer className="border-t border-light-border dark:border-dark-border px-gutter-md md:px-gutter-xl py-gutter-lg flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-gutter-sm sm:gap-gutter-md bg-light-surface dark:bg-dark-surface">
           <span className="font-label text-label-sm uppercase">
-            ROHAN BHATTRAI // &copy; 2026
+            ZAW MOE HEIN (ROHAN BTR) // &copy; 2026
           </span>
           <span className="font-label text-label-sm text-light-secondary dark:text-dark-secondary uppercase">
-            B.TECH CSE (2023–2027) // VADODARA, INDIA
+            PARUL UNIVERSITY // VADODARA, INDIA
           </span>
           <a
             href="#top"

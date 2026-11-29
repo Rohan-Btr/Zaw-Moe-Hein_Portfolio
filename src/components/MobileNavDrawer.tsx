@@ -39,7 +39,7 @@ export function MobileNavDrawer({ isOpen, activeSection, onClose }: MobileNavDra
     >
       <header className="flex items-center justify-between border-b border-light-border dark:border-dark-border pb-gutter-md mb-gutter-lg">
         <h2 id="modal-drawer-title" className="font-title text-title-md uppercase text-balance">
-          ROHAN BHATTRAI
+          ZAW MOE HEIN
         </h2>
         <button
           id="mobile-menu-close"
